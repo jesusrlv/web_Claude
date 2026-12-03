@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jesusrlv · Web personal</title>
+  <script>
+    // Aplica el tema guardado (o el del sistema) antes de pintar, para evitar parpadeos
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('web-personal-tema'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --sage: #d4e4e6;        /* fondo hero / campos */
+      --sage-2: #c3d8da;      /* tarjeta clara */
+      --teal-soft: #9dbdbe;   /* tarjeta media */
+      --teal: #6a9497;        /* acento principal / pie */
+      --teal-dark: #557b7e;
+      --ink: #101c19;         /* títulos / botón oscuro */
+      --text: #2b3534;
+      --muted: #6f7f80;
+      --white: #ffffff;
+      --danger: #c94a4a;
+      --radius: 22px;
+      --shadow: 0 8px 30px rgba(16, 28, 25, .08);
+      --wrap: 1080px;
+      /* Superficies y tonos que cambian con el tema */
+      --surface: #ffffff;
+      --surface-raised: #ffffff;
+      --soft: #f3f8f8;
+      --placeholder: #7f9294;
+      --field-focus: #dfecee;
+      --c2-text: #4e5d5e;
+      --c2-icon: #4e6365;
+      --btn-dark: #101c19;
+      --btn-dark-hover: #24332f;
+      --danger-soft: #f6e3e3;
+      --stat-bg: rgba(255, 255, 255, .92);
+      --footer-bg: #6a9497;
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --sage: #1e2a2b;
+      --sage-2: #263536;
+      --teal-soft: #355658;
+      --teal: #5d8d90;
+      --teal-dark: #4a7679;
+      --ink: #eaf1f0;
+      --text: #c8d3d2;
+      --muted: #8b9d9e;
+      --danger: #e07a7a;
+      --shadow: 0 8px 30px rgba(0, 0, 0, .35);
+      --surface: #121a1b;
+      --surface-raised: #1b2526;
+      --soft: #182223;
+      --placeholder: #6f8486;
+      --field-focus: #243334;
+      --c2-text: #c8d6d6;
+      --c2-icon: #a9c3c4;
+      --btn-dark: #0a1011;
+      --btn-dark-hover: #000000;
+      --danger-soft: #3a2324;
+      --stat-bg: rgba(10, 16, 17, .55);
+      --footer-bg: #1b2a2b;
+      color-scheme: dark;
+    }
+
+    /* Interruptor de tema (estilo form-switch de Bootstrap) */
+    .theme-switch { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--ink); cursor: pointer; user-select: none; }
+    .theme-switch svg { width: 16px; height: 16px; color: var(--muted); }
+    .theme-switch input {
+      appearance: none; -webkit-appearance: none; margin: 0; cursor: pointer;
+      width: 2.6em; height: 1.4em; border-radius: 2em;
+      border: 1px solid rgba(0, 0, 0, .25);
+      background-color: var(--surface);
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280,0,0,.25%29'/%3e%3c/svg%3e");
+      background-repeat: no-repeat; background-position: left center; background-size: contain;
+      transition: background-position .15s ease-in-out, background-color .15s, border-color .15s, box-shadow .15s;
+    }
+    .theme-switch input:focus-visible { outline: none; border-color: var(--teal); box-shadow: 0 0 0 .25rem rgba(106, 148, 151, .3); }
+    .theme-switch input:checked {
+      background-color: var(--teal); border-color: var(--teal); background-position: right center;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+    }
+    [data-theme="dark"] .theme-switch input:not(:checked) {
+      border-color: rgba(255, 255, 255, .3);
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255,255,255,.4%29'/%3e%3c/svg%3e");
+    }
+    .nav-right { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+
+    /* Botón de YouTube */
+    .btn-yt {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ff0000; color: #fff; text-decoration: none;
+      border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: .86rem;
+      transition: background .15s, transform .1s;
+    }
+    .btn-yt:hover { background: #cc0000; }
+    .btn-yt:active { transform: scale(.98); }
+    .btn-yt svg { width: 20px; height: 20px; flex: none; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.6;
+      transition: background-color .25s, color .25s;
+    }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { color: var(--ink); line-height: 1.15; margin: 0; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; border: none; }
+    :focus-visible { outline: 2px solid var(--teal-dark); outline-offset: 3px; }
+
+    /* ---------- Barra de navegación ---------- */
+    .topbar { background: var(--sage); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--teal); color: var(--white);
+      display: grid; place-items: center; font-weight: 800; font-size: 1.15rem;
+    }
+    .brand-text { line-height: 1.1; }
+    .brand-text strong { display: block; color: var(--ink); font-size: 1.2rem; font-weight: 800; }
+    .brand-text small { color: var(--muted); font-size: .68rem; letter-spacing: .3px; }
+    .nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+    .nav ul a { text-decoration: none; font-size: .92rem; color: var(--ink); position: relative; }
+    .nav ul a::after {
+      content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 0;
+      background: var(--teal); transition: width .2s;
+    }
+    .nav ul a:hover::after { width: 100%; }
+
+    /* ---------- Hero ---------- */
+    .hero { background: var(--sage); position: relative; overflow: hidden; padding: 56px 0 110px; text-align: center; }
+    .hero h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); font-weight: 800; letter-spacing: -1px; }
+    .hero .wave { display: block; margin: 14px auto 18px; width: 120px; height: 16px; color: var(--c2-icon); }
+    .hero p { max-width: 520px; margin: 0 auto; color: var(--muted); font-size: .98rem; }
+    .hero .role { color: var(--ink); font-weight: 600; font-size: 1.1rem; margin-bottom: 6px; }
+    .chevrons { position: absolute; width: 90px; height: 32px; color: var(--teal-soft); }
+    .chevrons.left { top: 40px; left: 6%; }
+    .chevrons.right { bottom: 70px; right: 6%; }
+
+    /* Franja blanca con habilidades (pestaña que "muerde" el hero) */
+    .strip {
+      position: relative; margin-top: -60px; background: var(--surface);
+      width: min(78%, 900px); border-top-right-radius: 28px;
+      padding: 26px 24px 26px max(24px, calc((100vw - var(--wrap)) / 2 + 24px));
+    }
+    .strip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; }
+    .strip li { display: flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 700; font-size: 1.02rem; letter-spacing: .3px; }
+    .strip svg { width: 26px; height: 26px; color: var(--muted); flex: none; }
+
+    /* ---------- Secciones ---------- */
+    section { padding: 72px 0 0; scroll-margin-top: 10px; }
+    .section-head { margin-bottom: 30px; }
+    .eyebrow { color: var(--teal); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: 1.5px; }
+    .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; margin-top: 4px; }
+
+    /* Sobre mí */
+    .about-text { max-width: 720px; color: var(--muted); margin: 0 0 32px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card { border-radius: var(--radius); padding: 26px 24px; transition: transform .2s; }
+    .card:hover { transform: translateY(-3px); }
+    .card .head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .card svg { width: 34px; height: 34px; flex: none; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; }
+    .card p { margin: 0; font-size: .88rem; }
+    .card.c1 { background: var(--teal-soft); color: var(--white); }
+    .card.c1 h3, .card.c1 svg { color: var(--white); }
+    .card.c2 { background: var(--sage-2); color: var(--c2-text); }
+    .card.c2 svg { color: var(--c2-icon); }
+    .card.c3 { background: var(--surface-raised); box-shadow: var(--shadow); color: var(--muted); }
+    .card.c3 svg { color: var(--teal); }
+
+    /* ---------- Tareas ---------- */
+    .tasks-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 28px; align-items: start; }
+    .add { display: flex; gap: 12px; margin-bottom: 18px; }
+    .field {
+      flex: 1; min-width: 0; font: inherit; font-size: .92rem; color: var(--ink);
+      background: var(--sage); border: 2px solid transparent; border-radius: 999px;
+      padding: 13px 22px; transition: border-color .15s, background .15s;
+    }
+    .field::placeholder { color: var(--placeholder); }
+    .field:focus { outline: none; border-color: var(--teal); background: var(--field-focus); }
+    .btn {
+      border-radius: 999px; padding: 13px 28px; font-weight: 600; font-size: .9rem;
+      background: var(--teal); color: var(--white); transition: background .15s, transform .1s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--teal-dark); }
+    .btn:active { transform: scale(.98); }
+    .btn-dark { background: var(--btn-dark); width: 100%; }
+    .btn-dark:hover { background: var(--btn-dark-hover); }
+    .btn-dark:disabled { opacity: .45; cursor: default; }
+
+    .filters { display: inline-flex; gap: 6px; background: var(--sage); padding: 5px; border-radius: 999px; margin-bottom: 14px; }
+    .filters button { background: transparent; color: var(--c2-icon); padding: 7px 16px; font-size: .84rem; border-radius: 999px; transition: background .15s, color .15s; }
+    .filters button[aria-pressed="true"] { background: var(--teal); color: var(--white); }
+
+    #list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .task {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--surface); border: 2px solid var(--sage); border-radius: 18px;
+      padding: 12px 14px 12px 18px; transition: border-color .15s;
+    }
+    .task:hover { border-color: var(--sage-2); }
+    .task input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--teal); cursor: pointer; flex: none; }
+    .task .text { flex: 1; word-break: break-word; cursor: text; color: var(--ink); font-size: .95rem; }
+    .task.done { background: var(--soft); }
+    .task.done .text { color: var(--muted); text-decoration: line-through; }
+    .task .edit { padding: 8px 16px; }
+    .del {
+      background: transparent; color: var(--muted); width: 32px; height: 32px; border-radius: 50%;
+      font-size: .95rem; opacity: .55; transition: opacity .15s, background .15s, color .15s;
+    }
+    .task:hover .del, .del:focus-visible { opacity: 1; }
+    .del:hover { background: var(--danger-soft); color: var(--danger); }
+    .empty { text-align: center; color: var(--muted); padding: 30px 16px; margin: 0; background: var(--soft); border-radius: 18px; }
+    .hint { color: var(--muted); font-size: .8rem; margin: 12px 0 0 6px; }
+
+    /* Tarjeta de resumen (estilo "newsletter") */
+    .summary {
+      position: relative; overflow: hidden;
+      background: var(--teal); color: var(--white);
+      border-radius: var(--radius); padding: 30px 26px;
+    }
+    .summary::before, .summary::after {
+      content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .07);
+    }
+    .summary::before { width: 220px; height: 220px; top: -80px; right: -70px; }
+    .summary::after { width: 140px; height: 140px; bottom: -60px; left: -40px; }
+    .summary > * { position: relative; }
+    .summary h3 { color: var(--white); font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .summary p { margin: 0 0 20px; font-size: .88rem; opacity: .9; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .stat { background: var(--stat-bg); color: var(--ink); border-radius: 999px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: .82rem; }
+    .stat strong { font-size: 1.05rem; }
+    .progress { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .25); overflow: hidden; margin-bottom: 8px; }
+    .progress span { display: block; height: 100%; width: 0; background: var(--white); border-radius: 999px; transition: width .3s; }
+    .progress-label { font-size: .78rem; opacity: .85; margin-bottom: 20px; }
+
+    /* ---------- Pie ---------- */
+    footer { background: var(--footer-bg); color: #eaf2f2; margin-top: 90px; padding: 56px 0 26px; }
+    .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 32px; }
+    footer .brand-mark { background: var(--white); color: var(--teal); }
+    footer .brand-text strong { color: var(--white); }
+    footer .brand-text small { color: #d7e6e6; }
+    footer p { font-size: .88rem; margin: 16px 0 0; max-width: 320px; }
+    footer h4 { margin: 4px 0 14px; color: var(--white); font-size: .95rem; }
+    footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .86rem; }
+    footer ul a { text-decoration: none; opacity: .9; }
+    footer ul a:hover { opacity: 1; text-decoration: underline; }
+    .foot-info { display: flex; flex-wrap: wrap; gap: 18px 48px; margin-top: 36px; font-size: .86rem; font-weight: 600; }
+    .foot-info span { display: flex; align-items: center; gap: 10px; }
+    .foot-info svg { width: 18px; height: 18px; }
+    .copy { border-top: 1px solid rgba(255, 255, 255, .25); margin-top: 32px; padding-top: 22px; text-align: center; font-size: .8rem; opacity: .9; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: 1fr; }
+      .tasks-grid { grid-template-columns: 1fr; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .foot-grid > :first-child { grid-column: 1 / -1; }
+      .strip { width: 92%; }
+    }
+    @media (max-width: 520px) {
+      .nav ul { gap: 18px; }
+      .chevrons { display: none; }
+      .add { flex-direction: column; }
+      .strip ul { gap: 12px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Iconos reutilizables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chev" viewBox="0 0 90 32"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12-12 12M20 4l12 12-12 12M36 4l12 12-12 12M52 4l12 12-12 12M68 4l12 12-12 12"/></g></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></g></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M12.5 15H17"/></g></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></g></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g></symbol>
+    <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></g></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user"viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l2.7 2.7L16 9.5"/></g></symbol>
+  </svg>
+
+  <!-- Navegación -->
+  <div class="topbar">
+    <div class="wrap">
+      <nav class="nav" aria-label="Principal">
+        <a href="#" class="brand" aria-label="Inicio">
+          <span class="brand-mark" aria-hidden="true">J</span>
+          <span class="brand-text"><strong>jesusrlv</strong><small>Programador de sistemas</small></span>
+        </a>
+        <div class="nav-right">
+          <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#tareas">Tareas</a></li>
+          </ul>
+          <!-- Cambia la URL por la de tu canal -->
+          <a class="btn-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube (se abre en una pestaña nueva)">
+            <svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube
+          </a>
+          <label class="theme-switch" title="Cambiar entre modo claro y oscuro">
+            <svg aria-hidden="true"><use href="#i-sun"/></svg>
+            <input type="checkbox" role="switch" id="theme-toggle" aria-label="Modo oscuro">
+            <svg aria-hidden="true"><use href="#i-moon"/></svg>
+          </label>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <svg class="chevrons left" aria-hidden="true"><use href="#i-chev"/></svg>
+    <svg class="chevrons right" aria-hidden="true"><use href="#i-chev"/></svg>
+    <div class="wrap">
+      <h1>jesusrlv</h1>
+      <svg class="wave" viewBox="0 0 120 16" aria-hidden="true"><path d="M2 8c7.5-8 15-8 22.5 0s15 8 22.5 0 15-8 22.5 0 15 8 22.5 0 15-8 22.5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <p class="role">Programador de sistemas</p>
+      <p>Desarrollo y mantengo software y sistemas fiables, eficientes y bien organizados.</p>
+    </div>
+  </header>
+
+  <div class="strip" aria-label="Áreas de trabajo">
+    <ul>
+      <li><svg aria-hidden="true"><use href="#i-term"/></svg>Linux</li>
+      <li><svg aria-hidden="true"><use href="#i-db"/></svg>Bases de datos</li>
+      <li><svg aria-hidden="true"><use href="#i-net"/></svg>Servidores</li>
+      <li><svg aria-hidden="true"><use href="#i-code"/></svg>Scripting</li>
+    </ul>
+  </div>
+
+  <main class="wrap">
+    <!-- Sobre mí -->
+    <section id="sobre-mi">
+      <div class="section-head">
+        <span class="eyebrow">Conóceme</span>
+        <h2>Sobre mí</h2>
+      </div>
+      <p class="about-text">
+        Hola, soy jesusrlv, programador de sistemas. Me dedico a desarrollar y mantener
+        software y sistemas fiables, eficientes y bien organizados.
+        Me gusta resolver problemas, automatizar tareas y aprender tecnologías nuevas.
+      </p>
+      <div class="cards">
+        <article class="card c1">
+          <div class="head"><svg aria-hidden="true"><use href="#i-cpu"/></svg><h3>Sistemas</h3></div>
+          <p>Desarrollo y mantenimiento de software de sistemas estable y eficiente.</p>
+        </article>
+        <article class="card c2">
+          <div class="head"><svg aria-hidden="true"><use href="#i-gear"/></svg><h3>Automatización</h3></div>
+          <p>Scripts y herramientas que ahorran tiempo y reducen errores manuales.</p>
+        </article>
+        <article class="card c3">
+          <div class="head"><svg aria-hidden="true"><use href="#i-db"/></svg><h3>Datos</h3></div>
+          <p>Diseño y administración de bases de datos ordenadas y seguras.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tareas -->
+    <section id="tareas">
+      <div class="section-head">
+        <span class="eyebrow">Organización</span>
+        <h2>Mis tareas</h2>
+      </div>
+
+      <div class="tasks-grid">
+        <div>
+          <form class="add" id="add-form" autocomplete="off">
+            <input type="text" class="field" id="new-task" placeholder="¿Qué tienes que hacer?" aria-label="Nueva tarea" maxlength="200">
+            <button type="submit" class="btn">Añadir tarea</button>
+          </form>
+
+          <div class="filters" role="group" aria-label="Filtrar tareas">
+            <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button type="button" data-filter="active" aria-pressed="false">Pendientes</button>
+            <button type="button" data-filter="done" aria-pressed="false">Completadas</button>
+          </div>
+
+          <ul id="list"></ul>
+          <p class="empty" id="empty" hidden></p>
+          <p class="hint">Doble clic en una tarea para editarla · Se guardan en este navegador</p>
+        </div>
+
+        <aside class="summary" aria-label="Resumen de tareas">
+          <h3>Resumen</h3>
+          <p>Tu progreso se guarda automáticamente en este navegador.</p>
+          <div class="stats">
+            <div class="stat"><span>Pendientes</span><strong id="stat-pending">0</strong></div>
+            <div class="stat"><span>Hechas</span><strong id="stat-done">0</strong></div>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+          <div class="progress-label" id="progress-label" aria-live="polite">0% completado</div>
+          <button type="button" class="btn btn-dark" id="clear-done">Borrar completadas</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a href="#" class="brand" aria-label="Inicio">
+            <span class="brand-mark" aria-hidden="true">J</span>
+            <span class="brand-text"><strong>jesusrlv</strong><small>Programador de sistemas</small></span>
+          </a>
+          <p>Software y sistemas fiables, eficientes y bien organizados.</p>
+        </div>
+        <div>
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#tareas">Tareas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Áreas</h4>
+          <ul>
+            <li>Linux</li>
+            <li>Bases de datos</li>
+            <li>Automatización</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-info">
+        <span><svg aria-hidden="true"><use href="#i-user"/></svg>jesusrlv</span>
+        <span><svg aria-hidden="true"><use href="#i-term"/></svg>Programador de sistemas</span>
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg><span id="foot-count">0 tareas pendientes</span></span>
+      </div>
+      <div class="copy">© <span id="year"></span> jesusrlv · Todos los derechos reservados</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'web-personal-tareas';
+      const $ = id => document.getElementById(id);
+      const form = $('add-form');
+      const input = $('new-task');
+      const list = $('list');
+      const empty = $('empty');
+      const clearBtn = $('clear-done');
+      const filterBtns = document.querySelectorAll('[data-filter]');
+
+      let tasks = load();
+      let filter = 'all';
+
+      function load() {
+        try {
+          const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          return Array.isArray(data) ? data.filter(t => t && typeof t.text === 'string') : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); } catch (e) { /* almacenamiento no disponible */ }
+      }
+
+      function newId() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function addTask(text) {
+        text = text.trim();
+        if (!text) return;
+        tasks.unshift({ id: newId(), text: text, done: false });
+        save(); render();
+      }
+
+      function toggleTask(id) {
+        const t = tasks.find(t => t.id === id);
+        if (t) { t.done = !t.done; save(); render(); }
+      }
+
+      function deleteTask(id) {
+        tasks = tasks.filter(t => t.id !== id);
+        save(); render();
+      }
+
+      function clearDone() {
+        tasks = tasks.filter(t => !t.done);
+        save(); render();
+      }
+
+      function editTask(li, task) {
+        const span = li.querySelector('.text');
+        const field = document.createElement('input');
+        field.type = 'text';
+        field.className = 'field edit';
+        field.value = task.text;
+        field.maxLength = 200;
+        field.setAttribute('aria-label', 'Editar tarea');
+        span.replaceWith(field);
+        field.focus();
+        field.select();
+
+        let finished = false;
+        function finish(commit) {
+          if (finished) return;
+          finished = true;
+          if (commit) {
+            const value = field.value.trim();
+            if (value) task.text = value;
+            else tasks = tasks.filter(t => t.id !== task.id);
+            save();
+          }
+          render();
+        }
+        field.addEventListener('keydown', e => {
+          if (e.key === 'Enter') finish(true);
+          if (e.key === 'Escape') finish(false);
+        });
+        field.addEventListener('blur', () => finish(true));
+      }
+
+      function render() {
+        const visible = tasks.filter(t =>
+          filter === 'all' ? true : filter === 'done' ? t.done : !t.done
+        );
+
+        list.replaceChildren();
+        visible.forEach(task => {
+          const li = document.createElement('li');
+          li.className = 'task' + (task.done ? ' done' : '');
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = task.done;
+          cb.setAttribute('aria-label', 'Marcar como completada');
+          cb.addEventListener('change', () => toggleTask(task.id));
+
+          const span = document.createElement('span');
+          span.className = 'text';
+          span.textContent = task.text;
+          span.title = 'Doble clic para editar';
+          span.addEventListener('dblclick', () => editTask(li, task));
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'del';
+          del.textContent = '✕';
+          del.setAttribute('aria-label', 'Eliminar tarea');
+          del.addEventListener('click', () => deleteTask(task.id));
+
+          li.append(cb, span, del);
+          list.appendChild(li);
+        });
+
+        const pending = tasks.filter(t => !t.done).length;
+        const doneCount = tasks.length - pending;
+        const pct = tasks.length ? Math.round(doneCount / tasks.length * 100) : 0;
+
+        $('stat-pending').textContent = pending;
+        $('stat-done').textContent = doneCount;
+        $('progress-bar').style.width = pct + '%';
+        $('progress-label').textContent = pct + '% completado';
+        $('foot-count').textContent = pending === 1 ? '1 tarea pendiente' : pending + ' tareas pendientes';
+        clearBtn.disabled = doneCount === 0;
+
+        if (visible.length === 0) {
+          empty.hidden = false;
+          empty.textContent = tasks.length === 0
+            ? 'No hay tareas todavía. ¡Añade la primera!'
+            : filter === 'done' ? 'Aún no has completado ninguna tarea.' : '¡Todo hecho! No quedan tareas pendientes.';
+        } else {
+          empty.hidden = true;
+        }
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        addTask(input.value);
+        input.value = '';
+        input.focus();
+      });
+
+      filterBtns.forEach(btn => btn.addEventListener('click', () => {
+        filter = btn.dataset.filter;
+        filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        render();
+      }));
+
+      clearBtn.addEventListener('click', clearDone);
+
+      // Sincroniza si se modifica en otra pestaña
+      window.addEventListener('storage', e => {
+        if (e.key === STORAGE_KEY) { tasks = load(); render(); }
+      });
+
+      // Interruptor de modo oscuro / claro
+      const themeToggle = $('theme-toggle');
+      themeToggle.checked = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeToggle.addEventListener('change', () => {
+        const theme = themeToggle.checked ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('web-personal-tema', theme); } catch (e) { /* almacenamiento no disponible */ }
+      });
+
+      $('year').textContent = new Date().getFullYear();
+      render();
+    })();
+  </script>
+</body>
+</html>
