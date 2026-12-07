@@ -19,7 +19,9 @@ El proyecto vive en el `htdocs` de XAMPP, así que con Apache arrancado se sirve
 - **Gestor de tareas** (script IIFE al final de `<body>`):
   - El estado es un array `tasks` de `{id, text, done}` guardado en `localStorage['web-personal-tareas']`.
   - Cada mutación sigue el patrón `modificar tasks → save() → render()`. `render()` reconstruye la lista entera y actualiza también los contadores del resumen, la barra de progreso, el contador del pie y el estado del botón "Borrar completadas".
-  - Edición con doble clic (`editTask`): Enter o perder el foco guarda, Escape cancela; guardar un texto vacío elimina la tarea.
+  - Edición con doble clic o con el botón «Editar» (`editTask`): Enter o perder el foco guarda, Escape cancela; guardar un texto vacío elimina la tarea.
+  - Foco: como `render()` reconstruye la lista, las acciones fijan `pendingFocus` (`{id, part}` con `part` = `cb`/`edit`/`del`, o `{fallback}`) y `render()` recoloca el foco al final.
+  - Anuncios para lectores de pantalla con `announce(msg)`, que escribe en la región oculta `#status` (`role="status"`).
   - El evento `storage` sincroniza los cambios entre pestañas.
   - El texto de las tareas se inserta con `textContent` (nunca `innerHTML`) para evitar XSS.
 - **Responsive**: puntos de corte en 860px y 520px al final del `<style>`.

@@ -20,11 +20,12 @@
       --sage: #d4e4e6;        /* fondo hero / campos */
       --sage-2: #c3d8da;      /* tarjeta clara */
       --teal-soft: #9dbdbe;   /* tarjeta media */
-      --teal: #6a9497;        /* acento principal / pie */
-      --teal-dark: #557b7e;
+      --teal: #4f7477;        /* acento principal (fondo con texto blanco) */
+      --teal-dark: #3f5f62;
+      --accent-text: #4f7477; /* acento usado como texto */
       --ink: #101c19;         /* títulos / botón oscuro */
       --text: #2b3534;
-      --muted: #6f7f80;
+      --muted: #566566;
       --white: #ffffff;
       --danger: #c94a4a;
       --radius: 22px;
@@ -34,23 +35,26 @@
       --surface: #ffffff;
       --surface-raised: #ffffff;
       --soft: #f3f8f8;
-      --placeholder: #7f9294;
+      --placeholder: #566566;
       --field-focus: #dfecee;
+      --c1-text: #101c19;
       --c2-text: #4e5d5e;
       --c2-icon: #4e6365;
       --btn-dark: #101c19;
       --btn-dark-hover: #24332f;
       --danger-soft: #f6e3e3;
       --stat-bg: rgba(255, 255, 255, .92);
-      --footer-bg: #6a9497;
+      --footer-bg: #4a6e71;
+      --footer-text: #eaf2f2;
       color-scheme: light;
     }
     [data-theme="dark"] {
       --sage: #1e2a2b;
       --sage-2: #263536;
       --teal-soft: #355658;
-      --teal: #5d8d90;
-      --teal-dark: #4a7679;
+      --teal: #4a7679;
+      --teal-dark: #3d6467;
+      --accent-text: #8fbcbf;
       --ink: #eaf1f0;
       --text: #c8d3d2;
       --muted: #8b9d9e;
@@ -59,8 +63,9 @@
       --surface: #121a1b;
       --surface-raised: #1b2526;
       --soft: #182223;
-      --placeholder: #6f8486;
+      --placeholder: #8b9d9e;
       --field-focus: #243334;
+      --c1-text: #ffffff;
       --c2-text: #c8d6d6;
       --c2-icon: #a9c3c4;
       --btn-dark: #0a1011;
@@ -68,6 +73,7 @@
       --danger-soft: #3a2324;
       --stat-bg: rgba(10, 16, 17, .55);
       --footer-bg: #1b2a2b;
+      --footer-text: #eaf2f2;
       color-scheme: dark;
     }
 
@@ -77,31 +83,31 @@
     .theme-switch input {
       appearance: none; -webkit-appearance: none; margin: 0; cursor: pointer;
       width: 2.6em; height: 1.4em; border-radius: 2em;
-      border: 1px solid rgba(0, 0, 0, .25);
+      border: 1px solid rgba(0, 0, 0, .55);
       background-color: var(--surface);
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280,0,0,.25%29'/%3e%3c/svg%3e");
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280,0,0,.6%29'/%3e%3c/svg%3e");
       background-repeat: no-repeat; background-position: left center; background-size: contain;
       transition: background-position .15s ease-in-out, background-color .15s, border-color .15s, box-shadow .15s;
     }
-    .theme-switch input:focus-visible { outline: none; border-color: var(--teal); box-shadow: 0 0 0 .25rem rgba(106, 148, 151, .3); }
+    .theme-switch input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-color: var(--teal); }
     .theme-switch input:checked {
       background-color: var(--teal); border-color: var(--teal); background-position: right center;
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
     }
     [data-theme="dark"] .theme-switch input:not(:checked) {
-      border-color: rgba(255, 255, 255, .3);
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255,255,255,.4%29'/%3e%3c/svg%3e");
+      border-color: rgba(255, 255, 255, .55);
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255,255,255,.7%29'/%3e%3c/svg%3e");
     }
     .nav-right { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
 
     /* Botón de YouTube */
     .btn-yt {
       display: inline-flex; align-items: center; gap: 8px;
-      background: #ff0000; color: #fff; text-decoration: none;
+      background: #cc0000; color: #fff; text-decoration: none;
       border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: .86rem;
       transition: background .15s, transform .1s;
     }
-    .btn-yt:hover { background: #cc0000; }
+    .btn-yt:hover { background: #a30000; }
     .btn-yt:active { transform: scale(.98); }
     .btn-yt svg { width: 20px; height: 20px; flex: none; }
 
@@ -119,7 +125,13 @@
     h1, h2, h3 { color: var(--ink); line-height: 1.15; margin: 0; }
     a { color: inherit; }
     button { font: inherit; cursor: pointer; border: none; }
-    :focus-visible { outline: 2px solid var(--teal-dark); outline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    /* Solo para lectores de pantalla */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    /* Enlace para saltar al contenido: visible solo al recibir el foco */
+    .skip { position: absolute; left: 16px; top: -60px; z-index: 10; background: var(--btn-dark); color: var(--white); padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+    .skip:focus { top: 12px; }
 
     /* ---------- Barra de navegación ---------- */
     .topbar { background: var(--sage); }
@@ -164,7 +176,7 @@
     /* ---------- Secciones ---------- */
     section { padding: 72px 0 0; scroll-margin-top: 10px; }
     .section-head { margin-bottom: 30px; }
-    .eyebrow { color: var(--teal); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: 1.5px; }
+    .eyebrow { color: var(--accent-text); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: 1.5px; }
     .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; margin-top: 4px; }
 
     /* Sobre mí */
@@ -177,8 +189,8 @@
     .card .card-emoji { font-size: 30px; line-height: 1; flex: none; }
     .card h3 { font-size: 1.1rem; font-weight: 700; }
     .card p { margin: 0; font-size: .88rem; }
-    .card.c1 { background: var(--teal-soft); color: var(--white); }
-    .card.c1 h3, .card.c1 svg { color: var(--white); }
+    .card.c1 { background: var(--teal-soft); color: var(--c1-text); }
+    .card.c1 h3, .card.c1 svg { color: var(--c1-text); }
     .card.c2 { background: var(--sage-2); color: var(--c2-text); }
     .card.c2 svg { color: var(--c2-icon); }
     .card.c3 { background: var(--surface-raised); box-shadow: var(--shadow); color: var(--muted); }
@@ -189,11 +201,11 @@
     .add { display: flex; gap: 12px; margin-bottom: 18px; }
     .field {
       flex: 1; min-width: 0; font: inherit; font-size: .92rem; color: var(--ink);
-      background: var(--sage); border: 2px solid transparent; border-radius: 999px;
+      background: var(--sage); border: 2px solid var(--placeholder); border-radius: 999px;
       padding: 13px 22px; transition: border-color .15s, background .15s;
     }
     .field::placeholder { color: var(--placeholder); }
-    .field:focus { outline: none; border-color: var(--teal); background: var(--field-focus); }
+    .field:focus { outline: none; border-color: var(--accent-text); background: var(--field-focus); }
     .btn {
       border-radius: 999px; padding: 13px 28px; font-weight: 600; font-size: .9rem;
       background: var(--teal); color: var(--white); transition: background .15s, transform .1s;
@@ -207,7 +219,7 @@
 
     .filters { display: inline-flex; gap: 6px; background: var(--sage); padding: 5px; border-radius: 999px; margin-bottom: 14px; }
     .filters button { background: transparent; color: var(--c2-icon); padding: 7px 16px; font-size: .84rem; border-radius: 999px; transition: background .15s, color .15s; }
-    .filters button[aria-pressed="true"] { background: var(--teal); color: var(--white); }
+    .filters button[aria-pressed="true"] { background: var(--teal); color: var(--white); font-weight: 700; }
 
     #list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
     .task {
@@ -221,11 +233,12 @@
     .task.done { background: var(--soft); }
     .task.done .text { color: var(--muted); text-decoration: line-through; }
     .task .edit { padding: 8px 16px; }
+    .btn-edit { background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: .82rem; flex: none; transition: background .15s, color .15s; }
+    .btn-edit:hover { background: var(--sage); color: var(--ink); }
     .del {
       background: transparent; color: var(--muted); width: 32px; height: 32px; border-radius: 50%;
-      font-size: .95rem; opacity: .55; transition: opacity .15s, background .15s, color .15s;
+      font-size: .95rem; flex: none; transition: background .15s, color .15s;
     }
-    .task:hover .del, .del:focus-visible { opacity: 1; }
     .del:hover { background: var(--danger-soft); color: var(--danger); }
     .empty { text-align: center; color: var(--muted); padding: 30px 16px; margin: 0; background: var(--soft); border-radius: 18px; }
     .hint { color: var(--muted); font-size: .8rem; margin: 12px 0 0 6px; }
@@ -243,29 +256,30 @@
     .summary::after { width: 140px; height: 140px; bottom: -60px; left: -40px; }
     .summary > * { position: relative; }
     .summary h3 { color: var(--white); font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
-    .summary p { margin: 0 0 20px; font-size: .88rem; opacity: .9; }
+    .summary p { margin: 0 0 20px; font-size: .88rem; }
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
     .stat { background: var(--stat-bg); color: var(--ink); border-radius: 999px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: .82rem; }
     .stat strong { font-size: 1.05rem; }
     .progress { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .25); overflow: hidden; margin-bottom: 8px; }
     .progress span { display: block; height: 100%; width: 0; background: var(--white); border-radius: 999px; transition: width .3s; }
-    .progress-label { font-size: .78rem; opacity: .85; margin-bottom: 20px; }
+    .progress-label { font-size: .78rem; margin-bottom: 20px; }
 
     /* ---------- Pie ---------- */
-    footer { background: var(--footer-bg); color: #eaf2f2; margin-top: 90px; padding: 56px 0 26px; }
+    footer { background: var(--footer-bg); color: var(--footer-text); margin-top: 90px; padding: 56px 0 26px; }
     .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 32px; }
     footer .brand-mark { background: var(--white); color: var(--teal); }
     footer .brand-text strong { color: var(--white); }
-    footer .brand-text small { color: #d7e6e6; }
+    footer .brand-text small { color: var(--footer-text); }
+    footer :focus-visible { outline-color: var(--white); }
     footer p { font-size: .88rem; margin: 16px 0 0; max-width: 320px; }
-    footer h4 { margin: 4px 0 14px; color: var(--white); font-size: .95rem; }
+    footer h2 { margin: 4px 0 14px; color: var(--white); font-size: .95rem; }
     footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .86rem; }
-    footer ul a { text-decoration: none; opacity: .9; }
-    footer ul a:hover { opacity: 1; text-decoration: underline; }
+    footer ul a { text-decoration: none; }
+    footer ul a:hover { text-decoration: underline; }
     .foot-info { display: flex; flex-wrap: wrap; gap: 18px 48px; margin-top: 36px; font-size: .86rem; font-weight: 600; }
     .foot-info span { display: flex; align-items: center; gap: 10px; }
     .foot-info svg { width: 18px; height: 18px; }
-    .copy { border-top: 1px solid rgba(255, 255, 255, .25); margin-top: 32px; padding-top: 22px; text-align: center; font-size: .8rem; opacity: .9; }
+    .copy { border-top: 1px solid rgba(255, 255, 255, .25); margin-top: 32px; padding-top: 22px; text-align: center; font-size: .8rem; }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 860px) {
@@ -280,6 +294,13 @@
       .chevrons { display: none; }
       .add { flex-direction: column; }
       .strip ul { gap: 12px 24px; }
+      .filters { flex-wrap: wrap; border-radius: 18px; }
+    }
+    /* Menos movimiento para quien lo pide en su sistema */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .card:hover, .btn:active, .btn-yt:active { transform: none; }
     }
   </style>
 </head>
@@ -296,15 +317,17 @@
     <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-user"viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></g></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l2.7 2.7L16 9.5"/></g></symbol>
   </svg>
 
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
   <!-- Navegación -->
-  <div class="topbar">
+  <header class="topbar">
     <div class="wrap">
       <nav class="nav" aria-label="Principal">
-        <a href="#" class="brand" aria-label="Inicio">
+        <a href="#" class="brand">
           <span class="brand-mark" aria-hidden="true">J</span>
           <span class="brand-text"><strong>jesusrlv</strong><small>Programador de sistemas</small></span>
         </a>
@@ -326,10 +349,10 @@
         </div>
       </nav>
     </div>
-  </div>
+  </header>
 
   <!-- Hero -->
-  <header class="hero">
+  <div class="hero">
     <svg class="chevrons left" aria-hidden="true"><use href="#i-chev"/></svg>
     <svg class="chevrons right" aria-hidden="true"><use href="#i-chev"/></svg>
     <div class="wrap">
@@ -338,10 +361,10 @@
       <p class="role">Programador de sistemas</p>
       <p>Desarrollo y mantengo software y sistemas fiables, eficientes y bien organizados.</p>
     </div>
-  </header>
+  </div>
 
-  <div class="strip" aria-label="Áreas de trabajo">
-    <ul>
+  <div class="strip">
+    <ul aria-label="Áreas de trabajo">
       <li><svg aria-hidden="true"><use href="#i-term"/></svg>Linux</li>
       <li><svg aria-hidden="true"><use href="#i-db"/></svg>Bases de datos</li>
       <li><svg aria-hidden="true"><use href="#i-net"/></svg>Servidores</li>
@@ -349,7 +372,7 @@
     </ul>
   </div>
 
-  <main class="wrap">
+  <main class="wrap" id="contenido">
     <!-- Sobre mí -->
     <section id="sobre-mi">
       <div class="section-head">
@@ -395,7 +418,8 @@
       <div class="tasks-grid">
         <div>
           <form class="add" id="add-form" autocomplete="off">
-            <input type="text" class="field" id="new-task" placeholder="¿Qué tienes que hacer?" aria-label="Nueva tarea" maxlength="200">
+            <label for="new-task" class="sr-only">Nueva tarea</label>
+            <input type="text" class="field" id="new-task" placeholder="¿Qué tienes que hacer?" maxlength="200">
             <button type="submit" class="btn">Añadir tarea</button>
           </form>
 
@@ -407,7 +431,8 @@
 
           <ul id="list"></ul>
           <p class="empty" id="empty" hidden></p>
-          <p class="hint">Doble clic en una tarea para editarla · Se guardan en este navegador</p>
+          <p class="sr-only" id="status" role="status"></p>
+          <p class="hint">Doble clic o botón «Editar» para modificar una tarea · Se guardan en este navegador</p>
         </div>
 
         <aside class="summary" aria-label="Resumen de tareas">
@@ -418,7 +443,7 @@
             <div class="stat"><span>Hechas</span><strong id="stat-done">0</strong></div>
           </div>
           <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-          <div class="progress-label" id="progress-label" aria-live="polite">0% completado</div>
+          <div class="progress-label" id="progress-label">0% completado</div>
           <button type="button" class="btn btn-dark" id="clear-done">Borrar completadas</button>
         </aside>
       </div>
@@ -430,14 +455,14 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <a href="#" class="brand" aria-label="Inicio">
+          <a href="#" class="brand">
             <span class="brand-mark" aria-hidden="true">J</span>
             <span class="brand-text"><strong>jesusrlv</strong><small>Programador de sistemas</small></span>
           </a>
           <p>Software y sistemas fiables, eficientes y bien organizados.</p>
         </div>
         <div>
-          <h4>Navegación</h4>
+          <h2>Navegación</h2>
           <ul>
             <li><a href="#">Inicio</a></li>
             <li><a href="#sobre-mi">Sobre mí</a></li>
@@ -445,7 +470,7 @@
           </ul>
         </div>
         <div>
-          <h4>Áreas</h4>
+          <h2>Áreas</h2>
           <ul>
             <li>Linux</li>
             <li>Bases de datos</li>
@@ -471,10 +496,19 @@
       const list = $('list');
       const empty = $('empty');
       const clearBtn = $('clear-done');
+      const status = $('status');
       const filterBtns = document.querySelectorAll('[data-filter]');
 
       let tasks = load();
       let filter = 'all';
+      // Elemento que debe recibir el foco tras el próximo render(): { id, part } o { fallback }
+      let pendingFocus = null;
+
+      // Anuncia un mensaje a los lectores de pantalla (se vacía antes para repetir mensajes iguales)
+      function announce(msg) {
+        status.textContent = '';
+        setTimeout(() => { status.textContent = msg; }, 50);
+      }
 
       function load() {
         try {
@@ -495,24 +529,37 @@
 
       function addTask(text) {
         text = text.trim();
-        if (!text) return;
+        if (!text) { announce('Escribe una tarea antes de añadirla.'); return; }
         tasks.unshift({ id: newId(), text: text, done: false });
         save(); render();
+        announce('Tarea añadida: ' + text);
       }
 
       function toggleTask(id) {
         const t = tasks.find(t => t.id === id);
-        if (t) { t.done = !t.done; save(); render(); }
+        if (!t) return;
+        t.done = !t.done;
+        pendingFocus = { id, part: 'cb' }; // si el filtro la oculta, el foco va al campo de nueva tarea
+        save(); render();
+        announce(t.text + (t.done ? ' marcada como completada' : ' marcada como pendiente'));
       }
 
       function deleteTask(id) {
+        const filas = [...list.querySelectorAll('.task')];
+        const i = filas.findIndex(li => li.dataset.id === id);
+        const vecina = filas[i + 1] || filas[i - 1];
         tasks = tasks.filter(t => t.id !== id);
+        pendingFocus = vecina ? { id: vecina.dataset.id, part: 'del' } : { fallback: input };
         save(); render();
+        announce('Tarea eliminada');
       }
 
       function clearDone() {
+        const n = tasks.filter(t => t.done).length;
         tasks = tasks.filter(t => !t.done);
+        pendingFocus = { fallback: input }; // el botón queda desactivado y no puede conservar el foco
         save(); render();
+        announce(n === 1 ? 'Se ha borrado 1 tarea completada' : 'Se han borrado ' + n + ' tareas completadas');
       }
 
       function editTask(li, task) {
@@ -528,22 +575,26 @@
         field.select();
 
         let finished = false;
-        function finish(commit) {
+        // restoreFocus: con Enter o Escape el foco vuelve al botón «Editar»; con blur el usuario ya lo ha movido
+        function finish(commit, restoreFocus) {
           if (finished) return;
           finished = true;
+          let removed = false;
           if (commit) {
             const value = field.value.trim();
             if (value) task.text = value;
-            else tasks = tasks.filter(t => t.id !== task.id);
+            else { tasks = tasks.filter(t => t.id !== task.id); removed = true; }
             save();
           }
+          if (restoreFocus) pendingFocus = { id: task.id, part: 'edit' }; // si se eliminó, va al campo
           render();
+          if (removed) announce('Tarea eliminada');
         }
         field.addEventListener('keydown', e => {
-          if (e.key === 'Enter') finish(true);
-          if (e.key === 'Escape') finish(false);
+          if (e.key === 'Enter') finish(true, true);
+          if (e.key === 'Escape') finish(false, true);
         });
-        field.addEventListener('blur', () => finish(true));
+        field.addEventListener('blur', () => finish(true, false));
       }
 
       function render() {
@@ -551,15 +602,23 @@
           filter === 'all' ? true : filter === 'done' ? t.done : !t.done
         );
 
+        // Si el foco está en un control de la lista (p. ej. al sincronizar entre pestañas), se conserva
+        const activo = document.activeElement;
+        if (!pendingFocus && activo && activo.dataset && activo.dataset.part && list.contains(activo)) {
+          pendingFocus = { id: activo.closest('.task').dataset.id, part: activo.dataset.part, soft: true };
+        }
+
         list.replaceChildren();
         visible.forEach(task => {
           const li = document.createElement('li');
           li.className = 'task' + (task.done ? ' done' : '');
+          li.dataset.id = task.id;
 
           const cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.checked = task.done;
-          cb.setAttribute('aria-label', 'Marcar como completada');
+          cb.dataset.part = 'cb';
+          cb.setAttribute('aria-label', task.text);
           cb.addEventListener('change', () => toggleTask(task.id));
 
           const span = document.createElement('span');
@@ -568,16 +627,34 @@
           span.title = 'Doble clic para editar';
           span.addEventListener('dblclick', () => editTask(li, task));
 
+          const edit = document.createElement('button');
+          edit.type = 'button';
+          edit.className = 'btn-edit';
+          edit.textContent = 'Editar';
+          edit.dataset.part = 'edit';
+          edit.setAttribute('aria-label', 'Editar tarea: ' + task.text);
+          edit.addEventListener('click', () => editTask(li, task));
+
           const del = document.createElement('button');
           del.type = 'button';
           del.className = 'del';
           del.textContent = '✕';
-          del.setAttribute('aria-label', 'Eliminar tarea');
+          del.dataset.part = 'del';
+          del.setAttribute('aria-label', 'Eliminar tarea: ' + task.text);
           del.addEventListener('click', () => deleteTask(task.id));
 
-          li.append(cb, span, del);
+          li.append(cb, span, edit, del);
           list.appendChild(li);
         });
+
+        // Recoloca el foco, ya que replaceChildren() elimina el elemento que lo tenía
+        if (pendingFocus) {
+          const fila = pendingFocus.id ? [...list.children].find(li => li.dataset.id === pendingFocus.id) : null;
+          const el = fila ? fila.querySelector(`[data-part="${pendingFocus.part}"]`) : null;
+          if (el) el.focus();
+          else if (!pendingFocus.soft) (pendingFocus.fallback || input).focus();
+          pendingFocus = null;
+        }
 
         const pending = tasks.filter(t => !t.done).length;
         const doneCount = tasks.length - pending;
@@ -598,6 +675,7 @@
         } else {
           empty.hidden = true;
         }
+        return visible.length;
       }
 
       form.addEventListener('submit', e => {
@@ -610,7 +688,8 @@
       filterBtns.forEach(btn => btn.addEventListener('click', () => {
         filter = btn.dataset.filter;
         filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        render();
+        const n = render();
+        announce(n ? (n === 1 ? 'Mostrando 1 tarea' : 'Mostrando ' + n + ' tareas') : empty.textContent);
       }));
 
       clearBtn.addEventListener('click', clearDone);
